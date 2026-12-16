@@ -93,7 +93,7 @@ html {
   align-items: center;
   gap: 1rem;
   margin: 0;
-  list-style: none;
+  list-style: disc inside;
   min-height: 40vh;
   min-height: 40svh;
   height: 100%;
