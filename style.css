@@ -2,9 +2,43 @@ body {
   font-family: 'Poppins', sans-serif;
 }
 
-.card:hover {
-  transform: translateY(-5px);
-  transition: 0.3s;
+.navbar {
+  container-type: inline-size;
+  --brand-width: min(188px, 50vw - 52px);
+}
+
+/* Reserve space for the centered seal, including when the mobile menu opens. */
+.navbar-brand {
+  margin-left: calc(50% - 50cqw + 12px);
+}
+
+.brand-logo {
+  display: block;
+  width: var(--brand-width);
+  height: auto;
+  background-color: #000;
+}
+
+.brand-seal {
+  position: absolute;
+  top: calc(var(--bs-navbar-padding-y) + var(--bs-navbar-brand-padding-y));
+  left: 50%;
+  transform: translateX(-50%);
+  height: calc(var(--brand-width) * 0.33);
+  width: auto;
+}
+
+#testimonials img {
+  aspect-ratio: 1 / 2;
+  max-height: 75svh;
+  object-fit: contain;
+}
+
+#portfolio .carousel-item img {
+  /* Limit the height on narrow screens to match the landscape screenshots. */
+  height: min(80vh, 54vw);
+  height: min(80svh, 54vw);
+  object-fit: contain;
 }
 
 .whatsapp-float {
@@ -22,10 +56,15 @@ body {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 .hero-section {
-  background-image: url("images/ban.jpg");
+  min-height: 80vh;
+  min-height: 80svh;
+  display: grid;
+  align-items: center;
+  background-image: url("images/homepage image.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -48,12 +87,37 @@ html {
 }
 
 .service-card {
+  display: grid;
+  grid-template-rows: auto;
+  grid-auto-rows: 1fr;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  list-style: none;
+  min-height: 40vh;
+  min-height: 40svh;
+  height: 100%;
   background-color: #212529; /* same as Bootstrap bg-dark/nav */
   color: white;
   padding: 30px;
   border-radius: 12px;
   text-align: center;
   transition: all 0.3s ease;
+}
+
+.service-card::before {
+  content: "";
+  justify-self: center;
+  width: 65px;
+  height: 65px;
+  background: url("images/shopify icon.webp") center / contain no-repeat;
+}
+
+@media (min-width: 1200px) {
+  .service-card {
+    padding-inline: 12px;
+    font-size: min(1rem, 1.2vw);
+  }
 }
 
 .service-card:hover {
