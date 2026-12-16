@@ -12,11 +12,28 @@ body {
   margin-left: calc(50% - 50cqw + 12px);
 }
 
-.brand-logo {
-  display: block;
+.brand-wordmark {
+  display: grid;
+  place-content: center;
+  justify-items: center;
   width: var(--brand-width);
-  height: auto;
-  background-color: #000;
+  height: calc(var(--brand-width) * 0.33);
+  color: white;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.brand-wordmark span:first-child {
+  font-size: calc(var(--brand-width) * 0.15);
+  transform: scaleX(1.28);
+  -webkit-text-stroke: 0.05em;
+}
+
+.brand-wordmark span:last-child {
+  font-size: calc(var(--brand-width) * 0.095);
+  letter-spacing: 0.19em;
+  padding-left: 0.19em;
 }
 
 .brand-seal {
